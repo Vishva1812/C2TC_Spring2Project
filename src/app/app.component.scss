@@ -1,0 +1,235 @@
+// 🌌 CYBER-LIVE DESIGN
+$app-primary: #00f5ff;
+$app-accent: #00ffa3;
+$app-bg-dark: #050712;
+$app-card: rgba(255, 255, 255, 0.06);
+$app-glow: 0 0 20px rgba(0, 255, 255, 0.5);
+
+// Base container
+.app-container {
+  position: relative;
+  min-height: 100vh;
+  font-family: 'Orbitron', sans-serif;
+  color: #e0f7ff;
+  overflow: hidden;
+  padding: 3rem;
+  background: linear-gradient(120deg, #030712, #0a0f1c, #040b14);
+  animation: backgroundShift 12s ease-in-out infinite alternate;
+}
+
+// Animated electric gradient
+@keyframes backgroundShift {
+  0% { background-position: 0 0; }
+  100% { background-position: 100% 100%; }
+}
+
+// Holographic moving lines
+.cyber-bg::before, .cyber-bg::after {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(0, 255, 255, 0.05),
+    rgba(0, 255, 255, 0.05) 2px,
+    transparent 2px,
+    transparent 15px
+  );
+  animation: drift 30s linear infinite;
+  top: -50%;
+  left: -50%;
+}
+.cyber-bg::after {
+  animation-direction: reverse;
+  opacity: 0.5;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0); }
+  to { transform: translate(50%, 50%); }
+}
+
+.heading {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 700;
+  color: $app-primary;
+  text-shadow: 0 0 15px $app-primary;
+  margin-bottom: 2rem;
+  z-index: 2;
+  position: relative;
+  animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.college-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  background: $app-card;
+  border: 1px solid rgba(0, 255, 255, 0.3);
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: $app-glow;
+  backdrop-filter: blur(10px);
+  z-index: 2;
+  position: relative;
+  animation: fadeIn 2s ease forwards;
+
+  input {
+    flex: 1 1 45%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 255, 255, 0.3);
+    padding: 10px;
+    color: #e0f7ff;
+    border-radius: 6px;
+    outline: none;
+    transition: 0.4s ease;
+    &:focus {
+      border-color: $app-accent;
+      box-shadow: 0 0 10px $app-accent;
+      transform: scale(1.05);
+    }
+  }
+
+  .btn-submit {
+    background: $app-accent;
+    color: #000;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.4s ease;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(0, 255, 163, 0.5);
+    &:hover {
+      background: lighten($app-accent, 10%);
+      box-shadow: 0 0 30px rgba(0, 255, 163, 0.8);
+      transform: scale(1.1);
+    }
+  }
+}
+
+.college-table {
+  width: 95%;
+  margin: 2rem auto;
+  border-collapse: collapse;
+  background: $app-card;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 10px;
+  box-shadow: $app-glow;
+  overflow: hidden;
+  animation: fadeIn 2s ease forwards;
+
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  th {
+    background: rgba(0, 255, 255, 0.1);
+    color: $app-primary;
+    text-shadow: 0 0 12px $app-primary;
+  }
+
+  td {
+    color: #d4faff;
+    transition: 0.3s;
+  }
+
+  tr:hover {
+    background: rgba(0, 255, 255, 0.1);
+    transform: scale(1.01);
+  }
+
+  .btn-edit, .btn-delete {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s ease;
+    margin-right: 15px;
+  }
+
+  .btn-edit {
+    background: $app-primary;
+    color: #000;
+    box-shadow: 0 0 10px $app-primary;
+    &:hover {
+      background: lighten($app-primary, 10%);
+      box-shadow: 0 0 20px $app-primary;
+    }
+  }
+
+  .btn-delete {
+    background: #ff3b3b;
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 59, 59, 0.5);
+    &:hover {
+      background: lighten(#ff3b3b, 10%);
+      box-shadow: 0 0 20px rgba(255, 59, 59, 0.8);
+    }
+  }
+}
+
+// Update Modal
+.update-modal {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.5s ease;
+  z-index: 10;
+
+  .modal-content {
+    background: $app-card;
+    padding: 2rem;
+    border-radius: 10px;
+    border: 1px solid $app-primary;
+    backdrop-filter: blur(12px);
+    box-shadow: $app-glow;
+    text-align: center;
+    animation: pulseGlow 2s infinite alternate;
+
+    input {
+      width: 100%;
+      margin-bottom: 1rem;
+      padding: 10px;
+      border: 1px solid $app-primary;
+      background: transparent;
+      color: #fff;
+      border-radius: 6px;
+    }
+
+    .btn-update {
+      background: $app-accent;
+      color: black;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      width: 100%;
+      font-weight: 600;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(0, 255, 163, 0.5);
+      &:hover {
+        box-shadow: 0 0 30px rgba(0, 255, 163, 0.8);
+        transform: scale(1.05);
+      }
+    }
+  }
+}
+
+@keyframes pulseGlow {
+  from { box-shadow: 0 0 15px rgba(0, 255, 255, 0.4); }
+  to { box-shadow: 0 0 30px rgba(0, 255, 255, 0.8); }
+}

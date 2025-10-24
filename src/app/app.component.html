@@ -1,0 +1,59 @@
+<div class="app-container">
+  <div class="cyber-bg"></div>
+
+  <h2 class="heading">COLLEGE MANAGEMENT SYSTEM</h2>
+
+  <form #collegeForm="ngForm" (ngSubmit)="addCollege(collegeForm)" class="college-form">
+    <input type="text" name="name" ngModel placeholder="College Name" required>
+    <input type="text" name="location" ngModel placeholder="Location" required>
+    <input type="email" name="email" ngModel placeholder="Email" required>
+    <input type="number" name="phoneNumber" ngModel placeholder="Phone Number" required>
+    <input type="number" name="establishedYear" ngModel placeholder="Established Year" required>
+    <input type="number" name="numberOfDepartments" ngModel placeholder="Departments" required>
+    <button class="btn-submit" type="submit">Add College</button>
+  </form>
+
+  <table class="college-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Location</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Established</th>
+        <th>Departments</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let college of colleges">
+        <td>{{college.id}}</td>
+        <td>{{college.name}}</td>
+        <td>{{college.location}}</td>
+        <td>{{college.email}}</td>
+        <td>{{college.phoneNumber}}</td>
+        <td>{{college.establishedYear}}</td>
+        <td>{{college.numberOfDepartments}}</td>
+        <td>
+          <button class="btn-edit" (click)="editCollege(college)">Edit</button>
+          <button class="btn-delete" (click)="deleteCollege(college)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Update Modal -->
+  <div class="update-modal" *ngIf="collegeToUpdate.id">
+    <div class="modal-content">
+      <h3>Update College</h3>
+      <input type="text" [(ngModel)]="collegeToUpdate.name" placeholder="Name">
+      <input type="text" [(ngModel)]="collegeToUpdate.location" placeholder="Location">
+      <input type="email" [(ngModel)]="collegeToUpdate.email" placeholder="Email">
+      <input type="number" [(ngModel)]="collegeToUpdate.phoneNumber" placeholder="Phone">
+      <input type="number" [(ngModel)]="collegeToUpdate.establishedYear" placeholder="Established Year">
+      <input type="number" [(ngModel)]="collegeToUpdate.numberOfDepartments" placeholder="Departments">
+      <button class="btn-update" (click)="updateCollege()">Save Changes</button>
+    </div>
+  </div>
+</div>
